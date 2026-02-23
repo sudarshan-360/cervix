@@ -1,6 +1,6 @@
 from enum import Enum
 from pydantic import BaseModel, Field, validator
-from typing import Optional, List
+from typing import List
 
 
 class FIGOStage(str, Enum):
@@ -46,6 +46,7 @@ class CervixInput(BaseModel):
     parametrial_invasion: bool = False
     distant_metastasis: bool = False
     symptomatic_bleeding: bool = False
+    post_crt_residual: bool = False
 
     @validator("tumor_size_cm")
     def tumor_reasonable(cls, v):
@@ -55,17 +56,8 @@ class CervixInput(BaseModel):
 
 
 class CervixResult(BaseModel):
-    disease_category: str
-    figo_stage: str
-    risk_stratification: str
-    primary_treatment: str
-    adjuvant_therapy: str
-    radiotherapy: str
-    brachytherapy: str
-    chemotherapy: str
-    rationale: str
-    follow_up: str
+    formatted_output: str
     confidence: Confidence
     flags: List[str]
-    protocol_reference: str
     mdt_required: bool
+    protocol_reference: str
