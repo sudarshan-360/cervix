@@ -60,4 +60,4 @@ class CervixResult(BaseModel):
     confidence: Confidence
     flags: List[str]
     mdt_required: bool
-    protocol_reference: str
+    protocol_reference: str 

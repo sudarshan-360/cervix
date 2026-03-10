@@ -41,7 +41,7 @@ mcp = FastMCP(
 
 
 @mcp.tool()
-def ccervix_cancer(
+def cervix_cancer(
     age: int,
     ecog: int,
     figo_stage: str,
